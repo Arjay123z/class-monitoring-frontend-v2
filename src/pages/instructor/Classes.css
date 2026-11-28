@@ -25,6 +25,8 @@
 }
 
 .cls-table-wrap {
+  width: 100%;
+  max-width: 100%;
   background: var(--card-bg);
   border-radius: 8px;
   overflow-x: auto;
@@ -32,28 +34,11 @@
 
 .cls-table {
   width: 100%;
-  min-width: 600px;
-  table-layout: fixed;
+  min-width: 0;
+  table-layout: auto;
   border-collapse: collapse;
   font-size: 14px;
 }
-
-.cls-table th:nth-child(1) {
-  width: 26%;
-}
-
-.cls-table th:nth-child(2) {
-  width: 18%;
-}
-
-.cls-table th:nth-child(3) {
-  width: 22%;
-}
-
-.cls-table th:nth-child(4) {
-  width: 34%;
-}
-
 
 .cls-table th {
   text-align: left;
@@ -62,19 +47,14 @@
   color: var(--text-muted);
   background: #eef1f5;
   padding: 10px 12px;
+  overflow-wrap: anywhere;
 }
 
 .cls-table td {
-  height: 52px;
-  padding: 0 12px;
+  padding: 12px;
   border-top: 1px solid var(--border);
   vertical-align: middle;
-}
-
-.cls-table td {
-  padding: 14px 12px;
-  border-top: 1px solid var(--border);
-  vertical-align: middle;
+  overflow-wrap: anywhere;
 }
 
 .cls-empty {
@@ -96,6 +76,7 @@
   padding: 5px 12px;
   font-size: 12px;
   cursor: pointer;
+  white-space: normal;
 }
 
 .cls-btn:disabled {
@@ -220,5 +201,62 @@
 @media (max-width: 900px) {
   .cls-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cls-table-wrap {
+    overflow-x: visible;
+  }
+
+  .cls-table,
+  .cls-table tbody,
+  .cls-table tr,
+  .cls-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cls-table thead {
+    display: none;
+  }
+
+  .cls-table tr {
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+  }
+
+  .cls-table td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 0;
+    padding: 6px 0;
+    border-top: 0;
+  }
+
+  .cls-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    min-width: 82px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .cls-table td > * {
+    min-width: 0;
+  }
+
+  .cls-actions {
+    justify-content: flex-end;
+  }
+
+  .cls-btn {
+    padding: 5px 8px;
   }
 }
