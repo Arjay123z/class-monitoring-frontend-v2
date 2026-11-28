@@ -10,6 +10,7 @@ import StudentAccounts from "./pages/instructor/StudentAccounts";
 import ActivityDistribution from "./pages/instructor/ActivityDistribution";
 import ApplicationRules from "./pages/instructor/ApplicationRules";
 import Notifications from "./pages/instructor/Notifications";
+import EventRecords from "./pages/instructor/EventRecords";
 function App() {
   return (
     <Routes>
@@ -26,7 +27,7 @@ function App() {
           <Route path="/instructor/rules" element={<ApplicationRules />} />
           <Route path="/instructor/notifications" element={<Notifications />} />
           <Route path="/instructor/submissions" element={<PlaceholderPage title="Submissions" />} />
-          <Route path="/instructor/events" element={<PlaceholderPage title="Event Records" />} />
+          <Route path="/instructor/events" element={<EventRecords />} />
       </Route>
     </Routes>
   )
