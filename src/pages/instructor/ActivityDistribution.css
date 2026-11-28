@@ -1,0 +1,281 @@
+.distribution {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.dist-header {
+  margin-bottom: 16px;
+}
+
+.dist-header h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.dist-header p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.dist-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.dist-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.dist-send-form {
+  min-height: 328px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dist-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.dist-field label,
+.dist-recipients legend {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.dist-field input[type='text'] {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.dist-field input[type='text']:focus {
+  outline: 2px solid var(--blue-soft);
+  border-color: var(--blue);
+}
+
+.dist-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dist-button-primary {
+  align-self: flex-start;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.dist-button-secondary {
+  align-self: flex-start;
+  border: 1px solid var(--blue);
+  background: var(--card-bg);
+  color: var(--blue);
+}
+
+.dist-button:focus-visible {
+  outline: 2px solid var(--blue-soft);
+  outline-offset: 2px;
+}
+
+.dist-file-input {
+  display: none;
+}
+
+.dist-file-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dist-recipients {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dist-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dist-radio input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.dist-workstations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dist-workstation {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dist-workstation.selected {
+  border-color: #b9ccef;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.dist-feedback {
+  color: var(--green);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dist-delivery {
+  min-height: 433px;
+}
+
+.dist-delivery h2 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.dist-table {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.dist-table-row {
+  display: grid;
+  grid-template-columns: 140px 200px minmax(0, 1fr);
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.dist-table-row:last-child {
+  border-bottom: 0;
+}
+
+.dist-table-head {
+  min-height: 40px;
+  background: #eef1f5;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dist-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.dist-status-delivered {
+  color: var(--green);
+}
+
+.dist-status-failed {
+  color: var(--red);
+}
+
+.dist-status-pending {
+  color: var(--orange);
+}
+
+.dist-time {
+  margin-left: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.dist-note {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (max-width: 1100px) {
+  .dist-grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dist-send-form,
+  .dist-delivery {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .distribution {
+    max-width: none;
+  }
+
+  .dist-header h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .dist-card {
+    padding: 12px;
+  }
+
+  .dist-table {
+    overflow-x: auto;
+  }
+
+  .dist-table-row {
+    min-width: 620px;
+  }
+}
