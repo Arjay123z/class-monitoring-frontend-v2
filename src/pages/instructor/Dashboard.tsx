@@ -120,7 +120,9 @@ function Dashboard() {
                                     <button
                                         type="button"
                                         className="dash-review"
-                                        onClick={() => navigate('/instructor/notifications')}
+                                        onClick={() =>
+                                            navigate(`/instructor/notifications?notification=${n.id}`)
+                                        }
                                     >
                                         Review
                                     </button>

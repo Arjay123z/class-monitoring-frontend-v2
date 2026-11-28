@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   AlertTriangle,
   Ban,
@@ -55,10 +55,21 @@ const responses: {
 function Notifications() {
   const { session } = useSession()
   const { notifications, pendingCount, respond } = useNotifications()
-  const [selectedId, setSelectedId] = useState(
-    () => notifications.find((item) => item.status === 'pending')?.id ?? ''
-  )
-  const selected = notifications.find((item) => item.id === selectedId) ?? notifications[0]
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [selectedId, setSelectedId] = useState('')
+  const requestedId = searchParams.get('notification')
+  const selected =
+    notifications.find((item) => item.id === requestedId) ??
+    notifications.find((item) => item.id === selectedId) ??
+    notifications.find((item) => item.status === 'pending') ??
+    notifications[0]
+
+  function selectNotification(id: string) {
+    setSelectedId(id)
+    if (searchParams.has('notification')) {
+      setSearchParams({}, { replace: true })
+    }
+  }
 
   return (
     <div className="notif">
@@ -112,7 +123,7 @@ function Notifications() {
                         ? 'notif-list-item selected'
                         : 'notif-list-item'
                     }
-                    onClick={() => setSelectedId(item.id)}
+                    onClick={() => selectNotification(item.id)}
                   >
                     <span className="notif-item-top">
                       <span className={`notif-chip notif-chip-${item.status}`}>
