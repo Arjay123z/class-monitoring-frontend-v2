@@ -272,10 +272,44 @@
   }
 
   .dist-table {
-    overflow-x: auto;
+    overflow: visible;
+  }
+
+  .dist-table,
+  .dist-table-row {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dist-table-head {
+    display: none;
   }
 
   .dist-table-row {
-    min-width: 620px;
+    min-height: 0;
+    padding: 8px 10px;
+  }
+
+  .dist-table-row > [role='cell'] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dist-table-row > [role='cell']::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    min-width: 100px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .dist-time {
+    margin-left: 0;
   }
 }
