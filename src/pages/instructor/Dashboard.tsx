@@ -1,10 +1,10 @@
 import WorkstationCard from "../../components/WorkstationCard";
 import { Monitor, TriangleAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { notifications } from "../../data/notification";
 import { recentActivity } from "../../data/activity";
 import { workstations } from "../../data/workstations";
 import { useSession } from "../../context/sessionContext";
+import { useNotifications } from "../../context/notificationContext";
 import './Dashboard.css'
 
 
@@ -15,8 +15,8 @@ function Dashboard() {
     const disconnected = total - connected
     const navigate = useNavigate()
     const { session } = useSession()
-    const pendingItems = notifications.filter((n) => n.status ==='pending')
-    const pending = pendingItems.length
+    const { notifications, pendingCount: pending } = useNotifications()
+    const pendingItems = notifications.filter((n) => n.status === 'pending')
 
     if (!session) {
     return (
