@@ -20,85 +20,28 @@
   line-height: 20px;
 }
 
-.sub-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.sub-summary-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.sub-summary-ok {
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.sub-summary-wait {
-  background: var(--orange-soft);
-  color: var(--orange);
-}
-
 .sub-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 260px;
   gap: 16px;
   align-items: start;
 }
 
 .sub-card {
   min-width: 0;
-  padding: 16px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
-.sub-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.sub-card-head h2 {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.sub-card-head span {
-  min-width: 24px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #eef1f5;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.sub-empty {
-  padding: 24px 8px;
-  color: var(--text-muted);
-  font-size: 13px;
-  text-align: center;
+.sub-table-card {
+  overflow: hidden;
 }
 
 .sub-table-wrap {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
 }
 
 .sub-table {
@@ -114,7 +57,7 @@
   border-bottom: 1px solid var(--border);
   line-height: 20px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .sub-table th {
@@ -129,92 +72,42 @@
   border-bottom: 0;
 }
 
-.sub-student {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
+.sub-missing {
+  padding: 14px 16px;
 }
 
-.sub-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 700;
+.sub-missing-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
-.sub-student strong,
-.sub-student small {
-  display: block;
+.sub-missing-head h2 {
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.sub-student small {
+.sub-missing-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sub-missing-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sub-missing-list li:last-child {
+  border-bottom: 0;
+}
+
+.sub-missing-note {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 11px;
-}
-
-.sub-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 7px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.sub-chip-ok {
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.sub-chip-wait {
-  background: var(--orange-soft);
-  color: var(--orange);
-}
-
-.sub-file,
-.sub-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  overflow-wrap: anywhere;
-}
-
-.sub-time {
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.sub-none {
-  color: var(--text-muted);
-}
-
-.sub-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 6px;
-  background: #fafbfc;
-  color: var(--text-muted);
-}
-
-.sub-note svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.sub-note p {
   font-size: 12px;
   line-height: 18px;
 }
@@ -231,14 +124,8 @@
     line-height: 28px;
   }
 
-  .sub-card {
-    padding: 12px;
-  }
-
   .sub-table-wrap {
     overflow-x: visible;
-    border: 0;
-    border-radius: 0;
   }
 
   .sub-table,
@@ -268,14 +155,14 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    padding: 4px 0;
+    padding: 3px 12px;
     border: 0;
   }
 
   .sub-table td::before {
     content: attr(data-label);
     flex: 0 0 auto;
-    min-width: 96px;
+    min-width: 100px;
     color: var(--text-muted);
     font-size: 11px;
     font-weight: 600;
