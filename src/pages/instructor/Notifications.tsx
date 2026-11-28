@@ -137,59 +137,61 @@ function Notifications() {
               <span className="notif-detail-time">{selected.time}</span>
             </div>
 
-            <div className="notif-table-wrap">
-              <table className="notif-table" aria-label="Detected conflict">
-                <thead>
-                  <tr>
-                    <th scope="col">Workstation</th>
-                    <th scope="col">Student</th>
-                    <th scope="col">Application</th>
-                    <th scope="col">Rule violated</th>
-                    <th scope="col">Time detected</th>
-                    <th scope="col">Your response</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Workstation">{selected.workstation}</td>
-                    <td data-label="Student">
-                      {selected.studentName} ({selected.studentId})
-                    </td>
-                    <td data-label="Application">{selected.application}</td>
-                    <td data-label="Rule violated">{selected.rule}</td>
-                    <td data-label="Time detected">{selected.time}</td>
-                    <td data-label="Your response">
-                      {getResponseLabel(selected.response)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <div className="notif-facts">
+              <div className="notif-fact">
+                <span className="notif-fact-label">Workstation</span>
+                <span className="notif-fact-value">{selected.workstation}</span>
+              </div>
+              <div className="notif-fact">
+                <span className="notif-fact-label">Student</span>
+                <span className="notif-fact-value">
+                  {selected.studentName} ({selected.studentId})
+                </span>
+              </div>
+              <div className="notif-fact">
+                <span className="notif-fact-label">Application</span>
+                <span className="notif-fact-value">{selected.application}</span>
+              </div>
+              <div className="notif-fact">
+                <span className="notif-fact-label">Rule violated</span>
+                <span className="notif-fact-value">{selected.rule}</span>
+              </div>
+              <div className="notif-fact">
+                <span className="notif-fact-label">Time detected</span>
+                <span className="notif-fact-value">{selected.time}</span>
+              </div>
+              <div className="notif-fact">
+                <span className="notif-fact-label">Your response</span>
+                <span className="notif-fact-value">
+                  {getResponseLabel(selected.response)}
+                </span>
+              </div>
             </div>
 
-            {selected.status === 'pending' ? (
-              <div className="notif-actions">
-                <h3>Choose a response</h3>
-                <div className="notif-action-grid">
-                  {responses.map(({ value, label }) => (
-                    <button
-                      type="button"
-                      key={value}
-                      className="notif-action"
-                      onClick={() => respond(selected.id, value)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <p className="notif-action-note">
-                  Dismiss sends nothing to the student. A warning appears on the
-                  student's screen. Closure is a request: the result appears only
-                  after the workstation reports it.
-                </p>
+            <div className="notif-actions">
+              <h3>Choose a response</h3>
+              <div className="notif-action-grid">
+                {responses.map(({ value, label }) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className="notif-action"
+                    disabled={selected.status !== 'pending'}
+                    onClick={() => respond(selected.id, value)}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
-            ) : (
+              <p className="notif-action-note">
+                Dismiss sends nothing to the student. A warning appears on the
+                student's screen. Closure is a request; the result appears only
+                after the workstation reports it.
+              </p>
+            </div>
+
+            {selected.status !== 'pending' && selected.note && (
               <div className="notif-response">
-                <h3>Response recorded</h3>
                 <p>{selected.note}</p>
               </div>
             )}
