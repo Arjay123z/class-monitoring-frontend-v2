@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   AlertTriangle,
-  Ban,
   CheckCircle2,
   Clock3,
   Info,
@@ -26,29 +25,12 @@ const statusIcons: Record<NotificationStatus, LucideIcon> = {
   unsupported: Info,
 }
 
-const responses: {
-  value: NotificationResponse
-  label: string
-  description: string
-  icon: LucideIcon
-}[] = [
-  {
-    value: 'Dismiss notification',
-    label: 'Dismiss Notification',
-    description: 'Sends nothing to the student.',
-    icon: Ban,
-  },
-  {
-    value: 'Issue warning',
-    label: 'Issue Warning',
-    description: 'A warning appears on the student screen.',
-    icon: AlertTriangle,
-  },
+const responses: { value: NotificationResponse; label: string }[] = [
+  { value: 'Dismiss notification', label: 'Dismiss Notification' },
+  { value: 'Issue warning', label: 'Issue Warning' },
   {
     value: 'Request application closure',
     label: 'Request Application Closure',
-    description: 'The result appears only after the workstation reports it.',
-    icon: XCircle,
   },
 ]
 
@@ -155,54 +137,55 @@ function Notifications() {
               <span className="notif-detail-time">{selected.time}</span>
             </div>
 
-            <div className="notif-facts" role="table" aria-label="Detected conflict">
-              <div className="notif-fact-row" role="row">
-                <span className="notif-fact-label" role="rowheader">Workstation</span>
-                <span className="notif-fact-value" role="cell">{selected.workstation}</span>
-              </div>
-              <div className="notif-fact-row" role="row">
-                <span className="notif-fact-label" role="rowheader">Student</span>
-                <span className="notif-fact-value" role="cell">
-                  {selected.studentName} ({selected.studentId})
-                </span>
-              </div>
-              <div className="notif-fact-row" role="row">
-                <span className="notif-fact-label" role="rowheader">
-                  Application rule violated
-                </span>
-                <span className="notif-fact-value" role="cell">
-                  {selected.application}. {selected.rule}
-                </span>
-              </div>
-              <div className="notif-fact-row" role="row">
-                <span className="notif-fact-label" role="rowheader">Time detected</span>
-                <span className="notif-fact-value" role="cell">{selected.time}</span>
-              </div>
-              <div className="notif-fact-row" role="row">
-                <span className="notif-fact-label" role="rowheader">Your response</span>
-                <span className="notif-fact-value" role="cell">
-                  {getResponseLabel(selected.response)}
-                </span>
-              </div>
+            <div className="notif-table-wrap">
+              <table className="notif-table" aria-label="Detected conflict">
+                <thead>
+                  <tr>
+                    <th scope="col">Workstation</th>
+                    <th scope="col">Student</th>
+                    <th scope="col">Application</th>
+                    <th scope="col">Rule violated</th>
+                    <th scope="col">Time detected</th>
+                    <th scope="col">Your response</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Workstation">{selected.workstation}</td>
+                    <td data-label="Student">
+                      {selected.studentName} ({selected.studentId})
+                    </td>
+                    <td data-label="Application">{selected.application}</td>
+                    <td data-label="Rule violated">{selected.rule}</td>
+                    <td data-label="Time detected">{selected.time}</td>
+                    <td data-label="Your response">
+                      {getResponseLabel(selected.response)}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             {selected.status === 'pending' ? (
               <div className="notif-actions">
                 <h3>Choose a response</h3>
                 <div className="notif-action-grid">
-                  {responses.map(({ value, label, description, icon: Icon }) => (
+                  {responses.map(({ value, label }) => (
                     <button
                       type="button"
                       key={value}
                       className="notif-action"
                       onClick={() => respond(selected.id, value)}
                     >
-                      <Icon size={18} />
-                      <strong>{label}</strong>
-                      <small>{description}</small>
+                      {label}
                     </button>
                   ))}
                 </div>
+                <p className="notif-action-note">
+                  Dismiss sends nothing to the student. A warning appears on the
+                  student's screen. Closure is a request: the result appears only
+                  after the workstation reports it.
+                </p>
               </div>
             ) : (
               <div className="notif-response">
