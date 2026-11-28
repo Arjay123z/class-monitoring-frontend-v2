@@ -225,9 +225,13 @@ function ActivityDistribution() {
 
               return (
                 <div className="dist-table-row" role="row" key={`${record.workstation}-${record.time}-${index}`}>
-                  <span role="cell">{record.workstation}</span>
-                  <span role="cell">{record.student}</span>
-                  <span role="cell">
+                  <span role="cell" data-label="Workstation">
+                    {record.workstation}
+                  </span>
+                  <span role="cell" data-label="Student">
+                    {record.student}
+                  </span>
+                  <span role="cell" data-label="Delivery status">
                     <span className={`dist-status dist-status-${record.status.toLowerCase()}`}>
                       <StatusIcon size={14} />
                       {record.status}

@@ -139,7 +139,7 @@ function Classes() {
                 ) : (
                   myClasses.map((c) => (
                     <tr key={c.id}>
-                      <td>
+                      <td data-label="Class">
                         {editingId === c.id ? (
                           <div>
                             <input
@@ -156,15 +156,15 @@ function Classes() {
                           c.name
                         )}
                       </td>
-                      <td>{countFor(c.id)}</td>
-                      <td>
+                      <td data-label="Enrolled">{countFor(c.id)}</td>
+                      <td data-label="Status">
                         {current?.id === c.id && (
                           <span className="cls-chip cls-chip-blue">
                             <CircleCheck size={13} /> Selected
                           </span>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Actions">
                         <div className="cls-actions">
                           {editingId === c.id ? (
                             <>
@@ -239,9 +239,9 @@ function Classes() {
                     ) : (
                       enrolledStudents.map((s) => (
                         <tr key={s.id}>
-                          <td>{s.id}</td>
-                          <td>{s.name}</td>
-                          <td>
+                          <td data-label="Student ID">{s.id}</td>
+                          <td data-label="Name">{s.name}</td>
+                          <td data-label="Account">
                             {s.active ? (
                               <span className="cls-chip cls-chip-green">
                                 <CircleCheck size={13} /> Active
@@ -252,7 +252,7 @@ function Classes() {
                               </span>
                             )}
                           </td>
-                          <td>
+                          <td data-label="Action">
                             <button
                               type="button"
                               className="cls-btn"

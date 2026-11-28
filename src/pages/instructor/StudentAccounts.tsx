@@ -111,8 +111,8 @@ function StudentAccounts() {
                 ) : (
                   sorted.map((s) => (
                     <tr key={s.id}>
-                      <td>{s.id}</td>
-                      <td>
+                      <td data-label="Student ID">{s.id}</td>
+                      <td data-label="Name">
                         {editingId === s.id ? (
                           <div>
                             <input
@@ -129,7 +129,7 @@ function StudentAccounts() {
                           s.name
                         )}
                       </td>
-                      <td>
+                      <td data-label="Status">
                         {s.active ? (
                           <span className="cls-chip cls-chip-green">
                             <CircleCheck size={13} /> Active
@@ -140,7 +140,7 @@ function StudentAccounts() {
                           </span>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Actions">
                         <div className="cls-actions">
                           {editingId === s.id ? (
                             <>
