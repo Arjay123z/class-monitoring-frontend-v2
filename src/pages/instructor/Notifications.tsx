@@ -11,7 +11,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { useNotifications } from '../../context/notificationContext'
 import { useSession } from '../../context/sessionContext'
-import { getResponseLabel, getStatusLabel } from '../../data/notification'
+import { getStatusLabel } from '../../data/notification'
 import type { NotificationResponse, NotificationStatus } from '../../data/notification'
 import './Notifications.css'
 
@@ -45,6 +45,7 @@ function Notifications() {
     notifications.find((item) => item.id === selectedId) ??
     notifications.find((item) => item.status === 'pending') ??
     notifications[0]
+  const SelectedStatusIcon = selected ? statusIcons[selected.status] : null
 
   function selectNotification(id: string) {
     setSelectedId(id)
@@ -126,10 +127,7 @@ function Notifications() {
             <div className="notif-detail-head">
               <div>
                 <span className={`notif-chip notif-chip-${selected.status}`}>
-                  {(() => {
-                    const StatusIcon = statusIcons[selected.status]
-                    return <StatusIcon size={12} />
-                  })()}
+                  {SelectedStatusIcon && <SelectedStatusIcon size={12} />}
                   {getStatusLabel(selected.status)}
                 </span>
                 <h2>{selected.title}</h2>
@@ -160,12 +158,6 @@ function Notifications() {
                 <span className="notif-fact-label">Time detected</span>
                 <span className="notif-fact-value">{selected.time}</span>
               </div>
-              <div className="notif-fact">
-                <span className="notif-fact-label">Your response</span>
-                <span className="notif-fact-value">
-                  {getResponseLabel(selected.response)}
-                </span>
-              </div>
             </div>
 
             <div className="notif-actions">
@@ -191,7 +183,11 @@ function Notifications() {
             </div>
 
             {selected.status !== 'pending' && selected.note && (
-              <div className="notif-response">
+              <div className="notif-response" role="status">
+                <span className={`notif-chip notif-chip-${selected.status}`}>
+                  {SelectedStatusIcon && <SelectedStatusIcon size={12} />}
+                  {getStatusLabel(selected.status)}
+                </span>
                 <p>{selected.note}</p>
               </div>
             )}

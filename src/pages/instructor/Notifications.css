@@ -246,12 +246,16 @@
 }
 
 .notif-response {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   padding: 12px;
   border-radius: 6px;
   background: var(--blue-soft);
 }
 
 .notif-response p {
+  margin: 0;
   color: var(--text-muted);
   font-size: 13px;
   line-height: 19px;
